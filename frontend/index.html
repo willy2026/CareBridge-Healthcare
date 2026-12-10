@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareBridge Healthcare - Hospital Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <h1>CareBridge</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#patients" class="nav-item" data-page="patients">
+                    <i class="fas fa-users"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="#admissions" class="nav-item" data-page="admissions">
+                    <i class="fas fa-bed"></i>
+                    <span>Admissions</span>
+                </a>
+                <a href="#staff" class="nav-item" data-page="staff">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="#lab" class="nav-item" data-page="lab">
+                    <i class="fas fa-flask"></i>
+                    <span>Laboratory</span>
+                </a>
+                <a href="#pharmacy" class="nav-item" data-page="pharmacy">
+                    <i class="fas fa-pills"></i>
+                    <span>Pharmacy</span>
+                </a>
+                <a href="#billing" class="nav-item" data-page="billing">
+                    <i class="fas fa-receipt"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="#departments" class="nav-item" data-page="departments">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Departments</span>
+                </a>
+                <a href="#opd" class="nav-item" data-page="opd">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>OPD</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="page-title">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search patients, staff...">
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span class="user-name">Admin User</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <section class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total Patients</h3>
+                                <p class="stat-number" id="total-patients">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Bed Occupancy</h3>
+                                <p class="stat-number" id="bed-occupancy">0%</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Today's Revenue</h3>
+                                <p class="stat-number" id="today-revenue">KES 0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon bg-red">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Pending Tasks</h3>
+                                <p class="stat-number" id="pending-tasks">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Monthly Revenue</h3>
+                            <div id="revenue-chart" class="chart"></div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Patient Distribution</h3>
+                            <div id="patient-chart" class="chart"></div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div id="activities-list" class="activities">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patients Page -->
+                <div id="patients-page" class="page">
+                    <div class="page-header">
+                        <h2>Patient Management</h2>
+                        <button class="btn btn-primary" onclick="openPatientForm()">
+                            <i class="fas fa-plus"></i> Add New Patient
+                        </button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="patient-search" placeholder="Search by name, email, phone..." class="search-input">
+                        <select id="patient-status-filter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                            <option value="DISCHARGED">Discharged</option>
+                        </select>
+                    </div>
+
+                    <table class="data-table" id="patients-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>DOB</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patients-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Admissions Page -->
+                <div id="admissions-page" class="page">
+                    <div class="page-header">
+                        <h2>Admissions</h2>
+                        <button class="btn btn-primary" onclick="openAdmissionForm()">
+                            <i class="fas fa-plus"></i> New Admission
+                        </button>
+                    </div>
+
+                    <div class="filters">
+                        <select id="admission-status-filter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="ADMITTED">Admitted</option>
+                            <option value="DISCHARGED">Discharged</option>
+                            <option value="TRANSFERRED">Transferred</option>
+                        </select>
+                    </div>
+
+                    <table class="data-table" id="admissions-table">
+                        <thead>
+                            <tr>
+                                <th>Admission ID</th>
+                                <th>Patient</th>
+                                <th>Department</th>
+                                <th>Bed</th>
+                                <th>Admission Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admissions-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Staff Page -->
+                <div id="staff-page" class="page">
+                    <div class="page-header">
+                        <h2>Staff Management</h2>
+                        <button class="btn btn-primary" onclick="openStaffForm()">
+                            <i class="fas fa-plus"></i> Add Staff
+                        </button>
+                    </div>
+
+                    <table class="data-table" id="staff-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Lab Page -->
+                <div id="lab-page" class="page">
+                    <div class="page-header">
+                        <h2>Laboratory</h2>
+                        <button class="btn btn-primary" onclick="openLabForm()">
+                            <i class="fas fa-plus"></i> New Test Order
+                        </button>
+                    </div>
+
+                    <table class="data-table" id="lab-table">
+                        <thead>
+                            <tr>
+                                <th>Test ID</th>
+                                <th>Patient</th>
+                                <th>Test Type</th>
+                                <th>Ordered Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lab-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pharmacy Page -->
+                <div id="pharmacy-page" class="page">
+                    <div class="page-header">
+                        <h2>Pharmacy</h2>
+                        <button class="btn btn-primary" onclick="openPharmacyForm()">
+                            <i class="fas fa-plus"></i> Dispense Medicine
+                        </button>
+                    </div>
+
+                    <table class="data-table" id="pharmacy-table">
+                        <thead>
+                            <tr>
+                                <th>Medicine ID</th>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Expiry Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pharmacy-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Billing Page -->
+                <div id="billing-page" class="page">
+                    <div class="page-header">
+                        <h2>Billing & Invoices</h2>
+                        <button class="btn btn-primary" onclick="openBillingForm()">
+                            <i class="fas fa-plus"></i> Create Invoice
+                        </button>
+                    </div>
+
+                    <table class="data-table" id="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Patient</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billing-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Departments Page -->
+                <div id="departments-page" class="page">
+                    <div class="page-header">
+                        <h2>Departments</h2>
+                        <button class="btn btn-primary" onclick="openDepartmentForm()">
+                            <i class="fas fa-plus"></i> Add Department
+                        </button>
+                    </div>
+
+                    <div class="departments-grid" id="departments-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- OPD Page -->
+                <div id="opd-page" class="page">
+                    <div class="page-header">
+                        <h2>Out-Patient Department</h2>
+                        <button class="btn btn-primary" onclick="openOPDForm()">
+                            <i class="fas fa-plus"></i> New OPD Visit
+                        </button>
+                    </div>
+
+                    <table class="data-table" id="opd-table">
+                        <thead>
+                            <tr>
+                                <th>Visit ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Visit Date</th>
+                                <th>Diagnosis</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opd-tbody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Forms -->
+    <div id="form-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="form-container">
+                <!-- Forms loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

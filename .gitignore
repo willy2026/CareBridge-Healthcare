@@ -1,0 +1,102 @@
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Build and Dependencies
+target/
+node_modules/
+dist/
+build/
+out/
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.asc
+pom.xml.um
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production.local
+backend/.env
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+database.sql
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Java specific
+*.class
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+
+# Spring Boot
+application-dev.properties
+application-prod.properties
+
+# Frontend build
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend build
+backend/target/
+backend/.mvn/
+backend/out/
